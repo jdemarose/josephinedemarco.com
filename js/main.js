@@ -13,7 +13,7 @@
     viewer.querySelector('.viewer-title').textContent = el.dataset.title;
     viewer.querySelector('.viewer-meta').textContent = el.dataset.meta || '';
     viewer.querySelector('.buy').href = el.dataset.buy;
-    viewer.querySelector('.ask').href = 'index.html?piece=' + encodeURIComponent(el.dataset.title) + '#commissions';
+    viewer.querySelector('.ask').href = 'mailto:hello@josephinedemarco.com?subject=' + encodeURIComponent('About "' + el.dataset.title + '"') + '&body=' + encodeURIComponent('Hi Josephine, I\'m interested in "' + el.dataset.title + '". ');
   }
   function open(items, i, from) {
     if (!viewer) return;
@@ -65,12 +65,6 @@
     slides.forEach(function (s, i) { s.addEventListener('click', function () { open(slides, i, s); }); });
     if (!reduce) setInterval(function () { if (!paused && !document.hidden && !(viewer && viewer.open)) go(at + 1); }, 7000);
   }
-
-  // ---- "Ask about this piece" fills in the form ----
-  var params = new URLSearchParams(location.search);
-  var asked = params.get('piece');
-  var message = document.querySelector('.contact textarea');
-  if (asked && message && !message.value) message.value = 'Hi Josephine, I\'m interested in "' + asked + '". ';
 
   // ---- forms send without leaving the page ----
   Array.prototype.forEach.call(document.querySelectorAll('[data-form]'), function (form) {
