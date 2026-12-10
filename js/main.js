@@ -12,7 +12,7 @@
     viewer.querySelector('.viewer-img').alt = (el.querySelector('img') || {}).alt || el.dataset.title;
     viewer.querySelector('.viewer-title').textContent = el.dataset.title;
     viewer.querySelector('.viewer-meta').textContent = el.dataset.meta || '';
-    viewer.querySelector('.buy').href = el.dataset.buy;
+    var buy = viewer.querySelector('.buy'); if (el.dataset.buy) { buy.href = el.dataset.buy; buy.hidden = false; } else { buy.hidden = true; }
     viewer.querySelector('.ask').href = 'mailto:hello@josephinedemarco.com?subject=' + encodeURIComponent('About "' + el.dataset.title + '"') + '&body=' + encodeURIComponent('Hi Josephine, I\'m interested in "' + el.dataset.title + '". ');
   }
   function open(items, i, from) {
@@ -64,6 +64,21 @@
     stage.addEventListener('mouseleave', function () { paused = false; });
     slides.forEach(function (s, i) { s.addEventListener('click', function () { open(slides, i, s); }); });
     if (!reduce) setInterval(function () { if (!paused && !document.hidden && !(viewer && viewer.open)) go(at + 1); }, 4000);
+  }
+
+  // ---- shop filters ----
+  var params = new URLSearchParams(location.search);
+  var filterBtns = document.querySelectorAll('.filters button');
+  function filterTo(f) {
+    Array.prototype.forEach.call(filterBtns, function (b) { b.setAttribute('aria-pressed', b.dataset.filter === f ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.product'), function (p) {
+      p.hidden = !(f === 'all' || p.dataset.types.split(' ').indexOf(f) !== -1);
+    });
+  }
+  if (filterBtns.length) {
+    Array.prototype.forEach.call(filterBtns, function (b) { b.addEventListener('click', function () { filterTo(b.dataset.filter); }); });
+    var wanted = (params.get('type') || '').replace(/ /g, '-');
+    if (wanted && document.querySelector('.filters [data-filter="' + wanted + '"]')) filterTo(wanted);
   }
 
   // ---- forms send without leaving the page ----
