@@ -60,10 +60,8 @@
     document.querySelector('.hero-prev').addEventListener('click', function () { go(at - 1); });
     document.querySelector('.hero-next').addEventListener('click', function () { go(at + 1); });
     var stage = document.querySelector('.stage');
-    stage.addEventListener('mouseenter', function () { paused = true; });
-    stage.addEventListener('mouseleave', function () { paused = false; });
     slides.forEach(function (s, i) { s.addEventListener('click', function () { open(slides, i, s); }); });
-    if (!reduce) setInterval(function () { if (!paused && !document.hidden && !(viewer && viewer.open)) go(at + 1); }, 4000);
+    setInterval(function () { if (!document.hidden && !(viewer && viewer.open)) go(at + 1); }, 3000);
   }
 
   // ---- shop filters ----
