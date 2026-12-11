@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lancelot&display=swap');
+@font-face { font-family: 'Lancelot'; src: url('../fonts/Lancelot.woff2') format('woff2'); font-display: swap; }
 :root {
   --bg: #15100A;
   --text: #EDE4C4;
